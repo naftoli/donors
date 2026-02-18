@@ -1,0 +1,14 @@
+export { LoginPage } from "./LoginPage";
+export { RegisterPage } from "./RegisterPage";
+export { ForgotPasswordPage } from "./ForgotPasswordPage";
+export { ResetSentPage } from "./ResetSentPage";
+export { DashboardPage } from "./DashboardPage";
+export { ProfilePage } from "./ProfilePage";
+export { PaymentMethodsPage } from "./PaymentMethodsPage";
+export { AddPaymentMethodPage } from "./AddPaymentMethodPage";
+export { TransactionsPage } from "./TransactionsPage";
+export { OutstandingBalancePage } from "./OutstandingBalancePage";
+export { MakePaymentPage } from "./MakePaymentPage";
+export { PaymentResultPage } from "./PaymentResultPage";
+export { PledgesPage } from "./PledgesPage";
+export { NewPledgePage } from "./NewPledgePage";

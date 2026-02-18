@@ -1,0 +1,119 @@
+/* Donor Portal styles - CSS variables for theming (light/dark) */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+input, select, button { font-family: 'DM Sans', sans-serif; }
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+input[type=number] { -moz-appearance: textfield; }
+::selection { background: var(--a3); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: var(--bd); border-radius: 3px; }
+button:hover { opacity: .92; }
+input:focus, select:focus { border-color: var(--ac) !important; outline: none; }
+select { cursor: pointer; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Light theme */
+:root {
+  --bg: #F7F6F3;
+  --c: #FFF;
+  --c2: #FAFAF8;
+  --c3: #F0F0EC;
+  --tx: #1A1A1A;
+  --t2: #555;
+  --t3: #999;
+  --t4: #bbb;
+  --bd: #E0E0DC;
+  --b2: #F0F0EC;
+  --b3: #ECEAE6;
+  --ac: #C4956A;
+  --a2: #C4956A18;
+  --a3: #C4956A33;
+  --ok: #4A8C6F;
+  --okb: #E8F5EE;
+  --no: #C75050;
+  --nob: #FDF0F0;
+  --wa: #D4A03C;
+  --wab: #FDF8EC;
+  --sh: 0 1px 4px rgba(0,0,0,.04);
+  --ib: #FAFAF8;
+  --bb: #1A1A1A;
+  --bt: #fff;
+  --wg: linear-gradient(135deg, #1A1A1A, #2D2D2D);
+  --wt: #fff;
+  --ws: rgba(255,255,255,.5);
+}
+
+/* Dark theme */
+[data-theme=dark] {
+  --bg: #0F0F0F;
+  --c: #1A1A1A;
+  --c2: #222;
+  --c3: #2A2A2A;
+  --tx: #E8E8E4;
+  --t2: #AAA;
+  --t3: #777;
+  --t4: #555;
+  --bd: #333;
+  --b2: #2A2A2A;
+  --b3: #2A2A2A;
+  --ac: #C4956A;
+  --a2: #C4956A20;
+  --a3: #C4956A33;
+  --sh: 0 1px 6px rgba(0,0,0,.3);
+  --ib: #222;
+  --bb: #C4956A;
+  --bt: #111;
+  --wg: linear-gradient(135deg, #C4956A, #A07850);
+  --wt: #111;
+  --ws: rgba(0,0,0,.4);
+  --okb: #162b1e;
+  --nob: #2b1616;
+  --wab: #2b2616;
+}
+
+/* Sidebar */
+.sb { width: 256px; background: var(--c); position: fixed; top: 0; left: 0; bottom: 0; display: flex; flex-direction: column; z-index: 200; border-right: 1px solid var(--b3); transition: width .25s cubic-bezier(.4,0,.2,1), transform .25s ease; overflow: hidden; }
+.sb.shut { width: 0; border-right: none; }
+.sb.shut .sl, .sb.shut .sh, .sb.shut .sf { opacity: 0; pointer-events: none; }
+
+/* Main content area */
+.mn { margin-left: 256px; transition: margin-left .25s cubic-bezier(.4,0,.2,1); }
+.mn.w { margin-left: 0; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sb { transform: translateX(-100%); width: 280px !important; border-right: 1px solid var(--b3) !important; }
+  .sb.mo { transform: translateX(0) !important; }
+  .sb.shut { width: 280px !important; transform: translateX(-100%); }
+  .xb { display: flex !important; }
+  .mn, .mn.w { margin-left: 0 !important; }
+  .mb { display: flex !important; }
+  .pg { padding: 20px 16px !important; }
+  .tb { padding: 14px 16px !important; }
+  .sg { grid-template-columns: 1fr !important; }
+  .qg { grid-template-columns: 1fr 1fr !important; }
+  .hd { display: none !important; }
+  .rw { padding: 14px 16px !important; }
+  .cr { padding: 14px 16px !important; flex-wrap: wrap; gap: 10px !important; }
+  .ac { flex-direction: column !important; }
+  .ac button { width: 100% !important; }
+  .tl { flex-wrap: wrap !important; padding: 14px 16px !important; }
+  .tl button { width: 100% !important; }
+  .fl { overflow-x: auto; }
+  .mc { flex-wrap: wrap !important; }
+  .mc > div:last-child { width: 100% !important; margin-top: 6px; }
+  .pr { grid-template-columns: 1fr !important; }
+  .ps { max-width: 100% !important; }
+  .au { padding: 28px 20px !important; }
+  .so { flex-direction: column !important; }
+  .pf { flex-direction: column !important; gap: 12px !important; }
+  .pf button { width: 100% !important; }
+  .un { display: none !important; }
+  .cb { display: none !important; }
+}
+
+@media (max-width: 480px) {
+  .qg { grid-template-columns: 1fr !important; }
+}
